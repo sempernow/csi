@@ -1,0 +1,3 @@
+# See edited version
+# Captured by : 
+# kubectl apply -k "github.com/minio/operator?ref=v6.0.4" --dry-run=client -o yaml

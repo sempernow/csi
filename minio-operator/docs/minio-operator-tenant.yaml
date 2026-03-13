@@ -1,0 +1,146 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{},"name":"minio-tenant"}}
+  creationTimestamp: "2024-11-01T12:53:00Z"
+  labels:
+    kubernetes.io/metadata.name: minio-tenant
+  name: minio-tenant
+  resourceVersion: "733814"
+  uid: c48334a1-fbf3-4f33-a263-a44c56c0b8fc
+spec:
+  finalizers:
+    - kubernetes
+status:
+  phase: Active
+---
+apiVersion: v1
+data:
+  config.env: ZXhwb3J0IE1JTklPX1JPT1RfVVNFUj0ibWluaW8iCmV4cG9ydCBNSU5JT19ST09UX1BBU1NXT1JEPSJtaW5pbzEyMyIKZXhwb3J0IE1JTklPX1NUT1JBR0VfQ0xBU1NfU1RBTkRBUkQ9IkVDOjIiCmV4cG9ydCBNSU5JT19CUk9XU0VSPSJvbiI=
+kind: Secret
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Secret","metadata":{"annotations":{},"name":"storage-configuration","namespace":"minio-tenant"},"stringData":{"config.env":"export MINIO_ROOT_USER=\"minio\"\nexport MINIO_ROOT_PASSWORD=\"minio123\"\nexport MINIO_STORAGE_CLASS_STANDARD=\"EC:2\"\nexport MINIO_BROWSER=\"on\""},"type":"Opaque"}
+  creationTimestamp: "2024-11-01T12:53:00Z"
+  name: storage-configuration
+  namespace: minio-tenant
+  resourceVersion: "733816"
+  uid: 6fe59b80-5381-4eac-8bee-e1942d2f8561
+type: Opaque
+---
+apiVersion: v1
+data:
+  CONSOLE_ACCESS_KEY: Y29uc29sZQ==
+  CONSOLE_SECRET_KEY: Y29uc29sZTEyMw==
+kind: Secret
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"CONSOLE_ACCESS_KEY":"Y29uc29sZQ==","CONSOLE_SECRET_KEY":"Y29uc29sZTEyMw=="},"kind":"Secret","metadata":{"annotations":{},"name":"storage-user","namespace":"minio-tenant"},"type":"Opaque"}
+  creationTimestamp: "2024-11-01T12:53:00Z"
+  name: storage-user
+  namespace: minio-tenant
+  resourceVersion: "733818"
+  uid: 563d4f51-d05c-4e56-b56d-75a480aabaf6
+type: Opaque
+---
+apiVersion: minio.min.io/v2
+kind: Tenant
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"minio.min.io/v2","kind":"Tenant","metadata":{"annotations":{"prometheus.io/path":"/minio/v2/metrics/cluster","prometheus.io/port":"9000","prometheus.io/scrape":"true"},"labels":{"app":"minio"},"name":"myminio","namespace":"minio-tenant"},"spec":{"certConfig":{},"configuration":{"name":"storage-configuration"},"env":[],"externalCaCertSecret":[],"externalCertSecret":[],"externalClientCertSecrets":[],"features":{"bucketDNS":false,"domains":{}},"image":"quay.io/minio/minio:RELEASE.2024-10-02T17-50-41Z","imagePullSecret":{},"mountPath":"/export","podManagementPolicy":"Parallel","pools":[{"affinity":{"nodeAffinity":{},"podAffinity":{},"podAntiAffinity":{}},"containerSecurityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000,"seccompProfile":{"type":"RuntimeDefault"}},"name":"pool-0","nodeSelector":{},"resources":{},"securityContext":{"fsGroup":1000,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":1000,"runAsNonRoot":true,"runAsUser":1000},"servers":4,"tolerations":[],"topologySpreadConstraints":[],"volumeClaimTemplate":{"apiVersion":"v1","kind":"persistentvolumeclaims","metadata":{},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Ti"}},"storageClassName":"standard"},"status":{}},"volumesPerServer":4}],"priorityClassName":"","requestAutoCert":true,"serviceAccountName":"","serviceMetadata":{"consoleServiceAnnotations":{},"consoleServiceLabels":{},"minioServiceAnnotations":{},"minioServiceLabels":{}},"subPath":"","users":[{"name":"storage-user"}]}}
+    prometheus.io/path: /minio/v2/metrics/cluster
+    prometheus.io/port: "9000"
+    prometheus.io/scrape: "true"
+  creationTimestamp: "2024-11-01T12:53:00Z"
+  generation: 1
+  labels:
+    app: minio
+  name: myminio
+  namespace: minio-tenant
+  resourceVersion: "733999"
+  uid: 3884d738-49a7-41de-a70b-0b0fd0eca5fe
+spec:
+  certConfig: {}
+  configuration:
+    name: storage-configuration
+  env: []
+  externalCaCertSecret: []
+  externalCertSecret: []
+  externalClientCertSecrets: []
+  features:
+    bucketDNS: false
+    domains: {}
+  image: quay.io/minio/minio:RELEASE.2024-10-02T17-50-41Z
+  imagePullSecret:
+    name: ""
+  mountPath: /export
+  podManagementPolicy: Parallel
+  pools:
+    - affinity:
+        nodeAffinity: {}
+        podAffinity: {}
+        podAntiAffinity: {}
+      containerSecurityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      name: pool-0
+      nodeSelector: {}
+      resources: {}
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      servers: 4
+      tolerations: []
+      topologySpreadConstraints: []
+      volumeClaimTemplate:
+        apiVersion: v1
+        kind: persistentvolumeclaims
+        metadata: {}
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 1Ti
+          storageClassName: standard
+        status: {}
+      volumesPerServer: 4
+  priorityClassName: ""
+  requestAutoCert: true
+  serviceAccountName: ""
+  serviceMetadata:
+    consoleServiceAnnotations: {}
+    consoleServiceLabels: {}
+    minioServiceAnnotations: {}
+    minioServiceLabels: {}
+  subPath: ""
+  users:
+    - name: storage-user
+status:
+  availableReplicas: 0
+  certificates:
+    autoCertEnabled: true
+    customCertificates: {}
+  currentState: Waiting for Tenant to be healthy
+  pools:
+    - legacySecurityContext: false
+      ssName: myminio-pool-0
+      state: PoolInitialized
+  revision: 0
+  syncVersion: v6.0.0
+  usage: {}
